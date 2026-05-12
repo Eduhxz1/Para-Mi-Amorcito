@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti 💗</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffc0cb, #ffffff);
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+}
+
+h1 {
+    font-size: 40px;
+    color: #ff4d88;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 20px;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4d88;
+    color: white;
+}
+
+#no {
+    position: absolute;
+    background: white;
+    color: #ff4d88;
+}
+
+#music {
+    background: #ff4d88;
+    color: white;
+}
+
+/* corazones */
+#fondo {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.corazon {
+    position: absolute;
+    top: -10px;
+    font-size: 20px;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="fondo"></div>
+
+<div class="container">
+    <h1>¿Quieres volver conmigo? 💗</h1>
+
+    <button id="yes" onclick="aceptar()">Sí 💕</button>
+    <button id="no">No 😢</button>
+
+    <br><br>
+
+    <button id="music" onclick="window.location.href='https://open.spotify.com/intl-es/track/6q4zA7hWKFF6wsJ64DWdwU?si=fed9462509124b3'">
+        Reproducir nuestra canción 💗
+    </button>
+</div>
+
+<script>
+function aceptar() {
+    document.body.innerHTML = "<h1 style='color:#ff4d88;text-align:center;margin-top:20%;'>Te amo mucho 💞💞</h1>";
+}
+
+/* botón NO */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random()*window.innerWidth + "px";
+    noBtn.style.top = Math.random()*window.innerHeight + "px";
+});
+
+/* corazones */
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+
+    const lista = ["💘","💖","💗","💕","💞"];
+    corazon.innerHTML = lista[Math.floor(Math.random()*lista.length)];
+
+    corazon.style.left = Math.random()*100 + "vw";
+    corazon.style.animationDuration = (Math.random()*3+2) + "s";
+
+    document.getElementById("fondo").appendChild(corazon);
+
+    setTimeout(()=>corazon.remove(),5000);
+}
+
+setInterval(crearCorazon,150);
+</script>
+
+</body>
+</html>
